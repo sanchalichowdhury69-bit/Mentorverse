@@ -1,0 +1,306 @@
+
+"use client";
+
+import { useState } from "react";
+import {
+  Send,
+  Sparkles,
+  BookOpen,
+  Image as ImageIcon,
+  Mic,
+  Volume2,
+  Plus,
+  Menu,
+  GraduationCap,
+  Bot,
+  User,
+  StopCircle,
+} from "lucide-react";
+
+type Message = {
+  role: "user" | "assistant";
+  content: string;
+};
+
+export default function MentorApp() {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [listening, setListening] = useState(false);
+
+  async function sendMessage(text = input) {
+    const question = text.trim();
+    if (!question || loading) return;
+
+    const updatedMessages: Message[] = [
+      ...messages,
+      { role: "user", content: question },
+    ];
+
+    setMessages(updatedMessages);
+    setInput("");
+    setLoading(true);
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: updatedMessages }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Something went wrong.");
+      }
+
+      setMessages([
+        ...updatedMessages,
+        { role: "assistant", content: data.reply },
+      ]);
+    } catch (error) {
+      setMessages([
+        ...updatedMessages,
+        {
+          role: "assistant",
+          content:
+            error instanceof Error
+              ? error.message
+              : "Sorry, something went wrong. Please try again.",
+        },
+      ]);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function startVoiceInput() {
+    const SpeechRecognition =
+      (window as any).SpeechRecognition ||
+      (window as any).webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+      alert("Voice input is not supported in this browser.");
+      return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = () => setListening(true);
+    recognition.onend = () => setListening(false);
+    recognition.onresult = (event: any) => {
+      const transcript = event.results[0][0].transcript;
+      setInput(transcript);
+    };
+
+    recognition.start();
+  }
+
+  function speak(text: string) {
+    if (!("speechSynthesis" in window)) return;
+
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-IN";
+    window.speechSynthesis.speak(utterance);
+  }
+
+  return (
+    <main className="min-h-screen flex bg-[#080a11] text-white">
+      <aside className="hidden md:flex w-64 flex-col border-r border-white/10 p-5">
+        <div className="flex items-center gap-3 mb-10">
+          <div className="w-10 h-10 rounded-xl bg-purple-500 flex items-center justify-center">
+            <GraduationCap size={23} />
+          </div>
+          <div>
+            <h1 className="font-extrabold text-lg">MENTORVERSE</h1>
+            <p className="text-xs text-gray-400">Your AI learning universe</p>
+          </div>
+        </div>
+
+        <button
+          onClick={() => setMessages([])}
+          className="glass p-3 flex items-center gap-2 text-sm hover:bg-white/10"
+        >
+          <Plus size={17} /> New conversation
+        </button>
+
+        <div className="mt-9">
+          <p className="text-xs uppercase tracking-widest text-gray-500 mb-4">
+            Learning tools
+          </p>
+          <div className="space-y-4 text-sm text-gray-300">
+            <div className="flex items-center gap-3">
+              <BookOpen size={17} /> AI Study Mentor
+            </div>
+            <div className="flex items-center gap-3">
+              <ImageIcon size={17} /> Image Questions
+            </div>
+            <div className="flex items-center gap-3">
+              <Mic size={17} /> Voice Learning
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-auto glass p-4">
+          <Sparkles className="text-purple-300 mb-2" />
+          <p className="font-semibold text-sm">Keep learning!</p>
+          <p className="text-xs text-gray-400 mt-1">
+            Every question is a step forward.
+          </p>
+        </div>
+      </aside>
+
+      <section className="flex-1 flex flex-col min-w-0">
+        <header className="h-16 border-b border-white/10 flex items-center justify-between px-5 md:px-8">
+          <div className="flex items-center gap-3">
+            <Menu className="md:hidden text-gray-400" />
+            <div>
+              <p className="font-semibold">AI Study Mentor</p>
+              <p className="text-xs text-green-400">Your learning companion</p>
+            </div>
+          </div>
+          <div className="text-xs text-gray-400 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-green-400" />
+            MENTORVERSE AI
+          </div>
+        </header>
+
+        <div className="flex-1 overflow-y-auto p-5 md:p-10">
+          {messages.length === 0 ? (
+            <div className="max-w-3xl mx-auto pt-12 md:pt-20">
+              <div className="w-16 h-16 rounded-2xl bg-purple-500/20 text-purple-300 flex items-center justify-center mb-7 glowing">
+                <Bot size={34} />
+              </div>
+
+              <p className="text-purple-300 font-semibold mb-3">
+                WELCOME TO YOUR LEARNING UNIVERSE
+              </p>
+
+              <h2 className="text-4xl md:text-6xl font-extrabold leading-tight">
+                Learn smarter.
+                <br />
+                <span className="gradient-text">Dream bigger.</span>
+              </h2>
+
+              <p className="text-gray-400 mt-5 max-w-xl leading-7">
+                Meet your personal AI mentor. Ask questions, understand
+                difficult topics, and explore new ideas at your own pace.
+              </p>
+
+              <div className="grid sm:grid-cols-2 gap-3 mt-10">
+                {[
+                  "Explain photosynthesis simply",
+                  "Help me understand algebra",
+                  "Create a study timetable",
+                  "Teach me something interesting",
+                ].map((suggestion) => (
+                  <button
+                    key={suggestion}
+                    onClick={() => sendMessage(suggestion)}
+                    className="glass p-4 text-left text-sm text-gray-300 hover:border-purple-400/50 transition"
+                  >
+                    <Sparkles size={16} className="text-purple-300 mb-3" />
+                    {suggestion}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="max-w-3xl mx-auto space-y-7">
+              {messages.map((message, index) => (
+                <div
+                  key={index}
+                  className={`flex gap-3 ${
+                    message.role === "user" ? "justify-end" : "justify-start"
+                  }`}
+                >
+                  {message.role === "assistant" && (
+                    <div className="w-9 h-9 shrink-0 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-300">
+                      <Bot size={19} />
+                    </div>
+                  )}
+
+                  <div
+                    className={`max-w-[85%] rounded-2xl p-4 text-sm leading-7 whitespace-pre-wrap ${
+                      message.role === "user"
+                        ? "bg-purple-600 text-white"
+                        : "glass text-gray-200"
+                    }`}
+                  >
+                    {message.content}
+                    {message.role === "assistant" && (
+                      <button
+                        onClick={() => speak(message.content)}
+                        className="block mt-3 text-purple-300 hover:text-white"
+                        aria-label="Read response aloud"
+                      >
+                        <Volume2 size={17} />
+                      </button>
+                    )}
+                  </div>
+
+                  {message.role === "user" && (
+                    <div className="w-9 h-9 shrink-0 rounded-xl bg-white/10 flex items-center justify-center">
+                      <User size={18} />
+                    </div>
+                  )}
+                </div>
+              ))}
+
+              {loading && (
+                <div className="glass rounded-xl p-4 text-sm text-purple-300">
+                  Your AI mentor is thinking...
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div className="p-4 md:p-7 border-t border-white/10">
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              sendMessage();
+            }}
+            className="max-w-3xl mx-auto glass p-2 flex items-center gap-2"
+          >
+            <button
+              type="button"
+              onClick={startVoiceInput}
+              className={`p-3 rounded-xl ${
+                listening ? "bg-red-500/20 text-red-300" : "text-gray-400"
+              }`}
+              aria-label="Start voice input"
+            >
+              {listening ? <StopCircle size={20} /> : <Mic size={20} />}
+            </button>
+
+            <input
+              value={input}
+              onChange={(event) => setInput(event.target.value)}
+              placeholder="Ask your AI mentor anything..."
+              className="flex-1 min-w-0 bg-transparent outline-none text-sm text-white"
+            />
+
+            <button
+              type="submit"
+              disabled={loading || !input.trim()}
+              className="p-3 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-40 transition"
+              aria-label="Send message"
+            >
+              <Send size={19} />
+            </button>
+          </form>
+
+          <p className="text-center text-xs text-gray-600 mt-3">
+            MENTORVERSE AI can make mistakes. Check important information.
+          </p>
+        </div>
+      </section>
+    </main>
+  );
+}
