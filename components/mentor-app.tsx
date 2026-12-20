@@ -1,5 +1,6 @@
 
 "use client";
+import ReactMarkdown from "react-markdown";
 
 import { useState } from "react";
 import {
@@ -225,13 +226,17 @@ export default function MentorApp() {
                   )}
 
                   <div
-                    className={`max-w-[85%] rounded-2xl p-4 text-sm leading-7 whitespace-pre-wrap ${
+                    className={`max-w-[85%] rounded-2xl p-4 text-sm leading-7 ${
                       message.role === "user"
                         ? "bg-purple-600 text-white"
                         : "glass text-gray-200"
                     }`}
                   >
-                    {message.content}
+                    {message.role === "assistant" ? (
+  <ReactMarkdown>{message.content}</ReactMarkdown>
+) : (
+  message.content
+)}
                     {message.role === "assistant" && (
                       <button
                         onClick={() => speak(message.content)}
