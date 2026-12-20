@@ -28,6 +28,7 @@ export default function MentorApp() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [listening, setListening] = useState(false);
+  const [learningMode, setLearningMode] = useState("Learn Mode");
 
   async function sendMessage(text = input) {
     const question = text.trim();
@@ -46,7 +47,7 @@ export default function MentorApp() {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: updatedMessages }),
+        body: JSON.stringify({   messages: updatedMessages,   learningMode: learningMode, }),
       });
 
       const data = await response.json();
@@ -156,19 +157,40 @@ export default function MentorApp() {
       </aside>
 
       <section className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 border-b border-white/10 flex items-center justify-between px-5 md:px-8">
-          <div className="flex items-center gap-3">
-            <Menu className="md:hidden text-gray-400" />
-            <div>
-              <p className="font-semibold">AI Study Mentor</p>
-              <p className="text-xs text-green-400">Your learning companion</p>
-            </div>
-          </div>
-          <div className="text-xs text-gray-400 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-green-400" />
-            MENTORVERSE AI
-          </div>
-        </header>
+        
+<header className="min-h-16 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 px-5 py-3 md:px-8">
+  <div className="flex items-center gap-3">
+    <Menu className="md:hidden text-gray-400" />
+    <div>
+      <p className="font-semibold">AI Study Mentor</p>
+      <p className="text-xs text-green-400">Your learning companion</p>
+    </div>
+  </div>
+
+  <div className="flex flex-wrap items-center gap-2">
+    {["Learn Mode", "Practice Mode", "Exam Mode", "Revision Mode"].map(
+      (mode) => (
+        <button
+          key={mode}
+          onClick={() => setLearningMode(mode)}
+          className={`px-3 py-2 rounded-lg text-xs transition ${
+            learningMode === mode
+              ? "bg-purple-600 text-white"
+              : "bg-white/5 text-gray-400 hover:bg-white/10"
+          }`}
+        >
+          {mode}
+        </button>
+      )
+    )}
+  </div>
+
+  <div className="text-xs text-gray-400 flex items-center gap-2">
+    <span className="w-2 h-2 rounded-full bg-green-400" />
+    MENTORVERSE AI
+  </div>
+</header>
+
 
         <div className="flex-1 overflow-y-auto p-5 md:p-10">
           {messages.length === 0 ? (
