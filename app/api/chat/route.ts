@@ -1,5 +1,4 @@
 
-import OpenAI from "openai";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -14,15 +13,6 @@ const RequestSchema = z.object({
 
 export async function POST(request: Request) {
   try {
-    const apiKey = process.env.OPENAI_API_KEY;
-
-    if (!apiKey) {
-      return NextResponse.json(
-        { error: "AI service is not configured yet. Add your API key in the deployment environment." },
-        { status: 503 }
-      );
-    }
-
     const body = await request.json();
     const parsed = RequestSchema.safeParse(body);
 
@@ -33,37 +23,25 @@ export async function POST(request: Request) {
       );
     }
 
-    const client = new OpenAI({ apiKey });
+    const latestMessage =
+      parsed.data.messages[parsed.data.messages.length - 1].content;
 
-    const response = await client.responses.create({
-      model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
-      instructions: `
-You are MENTORVERSE, a friendly, accurate and encouraging AI study mentor.
+    const reply = `Welcome to MENTORVERSE! 🌟
 
-Your purpose:
-- Explain school subjects in simple, clear language.
-- Help students understand concepts instead of merely memorising answers.
-- Give step-by-step explanations when needed.
-- Use examples suitable for the student's learning level.
-- Help with mathematics, science, languages, technology and general knowledge.
-- Be respectful, patient and supportive.
-- Never pretend to know something you do not know.
-- Keep answers organised and easy to understand.
-      `,
-      input: parsed.data.messages.map((message) => ({
-        role: message.role,
-        content: message.content,
-      })),
-    });
+You asked: "${latestMessage}"
 
-    return NextResponse.json({
-      reply: response.output_text || "I couldn't generate a response. Please try again.",
-    });
+I'm currently running in demo mode while we connect the open-source AI mentor.
+
+Your learning journey matters! Soon, I'll help you understand concepts, solve problems step by step, and explore new subjects.
+
+MENTORVERSE — Learn. Grow. Achieve.`;
+
+    return NextResponse.json({ reply });
   } catch (error) {
     console.error("MENTORVERSE API error:", error);
 
     return NextResponse.json(
-      { error: "The AI mentor is temporarily unavailable. Please try again." },
+      { error: "Something went wrong. Please try again." },
       { status: 500 }
     );
   }
