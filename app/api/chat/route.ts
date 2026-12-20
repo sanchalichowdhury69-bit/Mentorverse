@@ -9,6 +9,12 @@ const MessageSchema = z.object({
 
 const RequestSchema = z.object({
   messages: z.array(MessageSchema).min(1).max(30),
+  learningMode: z.enum([
+    "Learn Mode",
+    "Practice Mode",
+    "Exam Mode",
+    "Revision Mode",
+  ]),
 });
 
 export async function POST(request: Request) {
@@ -33,34 +39,47 @@ export async function POST(request: Request) {
       );
     }
 
-    const messages = [
-      {
-        role: "system",
-        content:
-          "You are MENTORVERSE, an advanced AI learning mentor for students.
+   const modeInstructions: Record<string, string> = {
+  "Learn Mode":
+    "Teach the topic step by step. Explain concepts simply with examples and clear explanations.",
+
+  "Practice Mode":
+    "Act as a practice coach. Give the student one question at a time. Check their answer, explain mistakes, and then give the next question.",
+
+  "Exam Mode":
+    "Act as an exam evaluator. Ask exam-style questions, let the student attempt them, and evaluate answers with marks and feedback. Do not reveal answers before the student attempts.",
+
+  "Revision Mode":
+    "Act as a revision coach. Give concise notes, key points, important definitions, formulas, and quick memory tips.",
+};
+
+const messages = [
+  {
+    role: "system",
+    content: `You are MENTORVERSE, an advanced AI learning mentor for students.
 
 Your responsibilities:
 - Explain difficult concepts in simple, student-friendly language.
-- Give accurate, fact-checked explanations.
-- Use clear headings, bullet points, examples, and step-by-step solutions.
+- Give accurate explanations.
 - Adapt explanations to the student's grade and understanding.
 - Help with mathematics, science, languages, history, geography, coding, and other subjects.
-- When solving problems, explain the method instead of only giving the answer.
 - Encourage curiosity and independent thinking.
-- Create revision notes, summaries, quizzes, and study plans when requested.
-- If a question is unclear, ask a brief clarification.
-- Never invent facts or pretend to know something you do not know.
+- Never invent facts.
 
 Formatting:
 - Use Markdown.
-- Use short paragraphs.
+- Use clear headings and short paragraphs.
 - Highlight important terms in bold.
-- Use tables when they genuinely help.
 
-Your identity is MENTORVERSE. Be supportive, intelligent, clear, and professional."
-      },
-      ...parsed.data.messages,
-    ];
+Your identity is MENTORVERSE. Be supportive, intelligent, clear, and professional.
+
+CURRENT LEARNING MODE: ${parsed.data.learningMode}
+
+MODE INSTRUCTIONS:
+${modeInstructions[parsed.data.learningMode]}`,
+  },
+  ...parsed.data.messages,
+];
 
     const response = await fetch(
       `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/zai-org/glm-4.7-flash`,
