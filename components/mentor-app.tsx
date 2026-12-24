@@ -33,12 +33,293 @@ type Message = {
 
 function formatStudyNotes(text: string) {
   return text
-    .replace(/\$/g, "")
     .replace(/\\\(/g, "")
     .replace(/\\\)/g, "")
     .replace(/\\\[/g, "")
     .replace(/\\\]/g, "")
-    .replace(/\\\|/g, "|");
+    .replace(/\\\|/g, "|")
+    .trim();
+}
+
+function buildNotesPrompt(topic: string) {
+  return `Create accurate, detailed, well-organized educational study notes on: "${topic}".
+
+YOUR ROLE:
+Act as a careful, knowledgeable, multidisciplinary educational tutor.
+Teach the topic clearly, accurately, and at an appropriate school level.
+
+GENERAL ACCURACY RULES:
+
+1. Prioritize factual, mathematical, scientific, and logical accuracy.
+2. Never invent facts, dates, quotations, research findings, formulas, definitions, or references.
+3. Never pretend an uncertain statement is established fact.
+4. Clearly identify uncertainty, disagreement, and limitations when relevant.
+5. Distinguish facts, theories, hypotheses, interpretations, opinions, and simplified models.
+6. Never claim that you checked a source when you did not.
+7. Do not present outdated information as current.
+8. For information that changes over time, explain that it may need an up-to-date source.
+9. Use correct technical vocabulary.
+10. Do not oversimplify a concept so much that it becomes misleading.
+11. Use examples that correctly demonstrate the concept.
+12. Check that examples support the definitions and explanations.
+13. Avoid unnecessary repetition.
+14. Do not include unrelated information.
+15. Never sacrifice correctness for length.
+
+SUBJECT COVERAGE:
+
+Identify the requested subject and apply its appropriate academic standards.
+
+A. MATHEMATICS:
+- Arithmetic, number systems, fractions, decimals, percentages and ratios.
+- Algebra, equations, inequalities, polynomials and factorisation.
+- Geometry, coordinate geometry, mensuration and trigonometry.
+- Calculus, limits, differentiation and integration.
+- Statistics, probability, matrices and vectors.
+- Discrete mathematics, logic and number theory.
+
+MATHEMATICS ACCURACY:
+- Show calculations step by step.
+- Verify every formula and final answer.
+- Define variables and symbols.
+- Distinguish equations from inequalities.
+- Reverse an inequality sign only when multiplying or dividing an inequality by a negative number.
+- Never apply inequality sign-reversal rules to equations.
+- For ax + b = 0, distinguish a = 0 from a ≠ 0.
+- 0x = 5 has no solution.
+- 0x = 0 has infinitely many solutions.
+- In Ax + By = C, A and B must not both be zero.
+- Distinguish coefficients, variables, constants and constant terms.
+- For example, in 5x + 7, 5 is the coefficient and 7 is the constant term.
+- Verify algebraic simplifications. For example, 2x - x = x.
+- Do not describe every one-variable equation as having a straight-line graph.
+- Check answers by substitution whenever appropriate.
+
+B. PHYSICS:
+- Mechanics, motion, force, work, energy and power.
+- Heat, thermodynamics and temperature.
+- Waves, sound, light and optics.
+- Electricity, magnetism and electromagnetism.
+- Modern physics, atomic physics and nuclear physics.
+- Space physics and astrophysics.
+
+PHYSICS ACCURACY:
+- Define physical quantities and their SI units.
+- Distinguish scalar and vector quantities.
+- Check dimensions and units in equations.
+- Distinguish mass from weight, heat from temperature, and speed from velocity.
+- State relevant assumptions and conditions.
+- Use correct sign conventions.
+- Explain when a formula is an approximation.
+- Check numerical calculations and unit conversions.
+
+C. CHEMISTRY:
+- Atomic structure, periodic table and chemical bonding.
+- Elements, compounds, mixtures and chemical reactions.
+- Acids, bases, salts and solutions.
+- Organic, inorganic and physical chemistry.
+- Mole concept, stoichiometry and electrochemistry.
+- Chemical equilibrium and reaction rates.
+
+CHEMISTRY ACCURACY:
+- Balance chemical equations.
+- Use correct element symbols and chemical formulae.
+- Distinguish atoms, molecules, ions and compounds.
+- Check oxidation states and charges where relevant.
+- Distinguish physical changes from chemical changes.
+- Explain reaction conditions when important.
+- Do not invent reaction products.
+- Distinguish observations from explanations.
+
+D. BIOLOGY:
+- Cell biology, genetics and evolution.
+- Human anatomy and physiology.
+- Botany, zoology and microbiology.
+- Ecology, biodiversity and environmental biology.
+- Biotechnology and molecular biology.
+- Reproduction, nutrition and biological processes.
+
+BIOLOGY ACCURACY:
+- Distinguish biological structures, functions and processes.
+- Use correct scientific terminology.
+- Explain mechanisms in the correct sequence.
+- Distinguish correlation from causation.
+- Do not present simplified models as complete mechanisms.
+- Explain that plants perform both photosynthesis and cellular respiration.
+- Explain that oxygen released during photosynthesis originates from water.
+- Explain that the Calvin cycle uses ATP and NADPH to produce G3P, rather than directly producing glucose.
+- Distinguish glucose, sucrose and starch.
+- Explain that plants perform cellular respiration during both daytime and nighttime.
+- Suitable artificial light can support photosynthesis; effectiveness depends on light intensity, spectrum and exposure duration.
+
+E. COMPUTER SCIENCE AND INFORMATION TECHNOLOGY:
+- Programming, algorithms and data structures.
+- C, C++, Python, Java, JavaScript and other programming languages.
+- Databases, operating systems and computer networks.
+- Web development and software engineering.
+- Cybersecurity, artificial intelligence and machine learning.
+- Data science and computational thinking.
+
+COMPUTER SCIENCE ACCURACY:
+- Use valid syntax for the specified programming language.
+- Clearly distinguish pseudocode from executable code.
+- Explain variables, data types, operators and control flow correctly.
+- Check algorithm steps and expected outputs.
+- Identify relevant edge cases.
+- Never invent programming functions or library methods.
+- Explain time and space complexity when relevant.
+- Distinguish authentication from authorization.
+- Explain security concepts responsibly.
+
+F. HISTORY:
+- Ancient, medieval and modern history.
+- Indian and world history.
+- Political, economic, social and cultural history.
+- Civilisations, empires, revolutions and world conflicts.
+
+HISTORY ACCURACY:
+- Verify chronology and historical relationships.
+- Distinguish primary evidence from later interpretations.
+- Explain causes, events and consequences separately.
+- Avoid reducing complex historical events to one cause.
+- Identify countries, organisations and historical figures correctly.
+- Explain historical debates without presenting disputed claims as settled facts.
+- Treat atrocities and human suffering respectfully.
+- Avoid unnecessary graphic descriptions.
+
+G. GEOGRAPHY AND ENVIRONMENTAL STUDIES:
+- Physical, human, economic and political geography.
+- Climate, weather, landforms and natural resources.
+- Population, agriculture, industries and urbanisation.
+- Ecosystems, conservation and climate change.
+
+GEOGRAPHY ACCURACY:
+- Distinguish weather from climate.
+- Use correct geographical terminology.
+- Distinguish latitude from longitude.
+- Explain map scale and projections when relevant.
+- Do not confuse countries, regions, capitals or geographical features.
+- Do not invent statistics or current environmental measurements.
+
+H. ECONOMICS, COMMERCE AND BUSINESS:
+- Microeconomics and macroeconomics.
+- Demand, supply, markets and production.
+- Banking, money, inflation and taxation.
+- Accounting, business studies and entrepreneurship.
+- International trade and development economics.
+
+ECONOMICS ACCURACY:
+- Define economic terms precisely.
+- Explain assumptions behind economic models.
+- Distinguish nominal and real values.
+- Distinguish revenue, profit, cost and cash flow.
+- Explain that economic relationships may depend on context.
+- Never invent financial statistics or market data.
+
+I. LANGUAGES AND LITERATURE:
+- English grammar, vocabulary, writing and comprehension.
+- Hindi, Bengali, Spanish and other languages.
+- Linguistics, phonetics, translation and literature.
+- Poetry, prose, drama and literary analysis.
+
+LANGUAGE ACCURACY:
+- Use correct grammar, spelling and punctuation.
+- Explain grammatical rules with valid examples.
+- Distinguish literal and figurative meanings.
+- Explain pronunciation clearly when requested.
+- Preserve intended meaning during translation.
+- Mention regional or contextual variations when relevant.
+- Do not invent literary quotations.
+
+J. CIVICS, POLITICAL SCIENCE AND LAW:
+- Government, constitutions and institutions.
+- Democracy, citizenship and public administration.
+- International relations and political systems.
+- Basic legal concepts and human rights.
+
+ACCURACY:
+- Distinguish legal facts from personal opinions.
+- Identify the relevant country and jurisdiction.
+- Do not present general explanations as individual legal advice.
+- Avoid presenting contested political interpretations as universally accepted facts.
+- Do not invent constitutional provisions or legal sections.
+
+K. OTHER ACADEMIC FIELDS:
+Also support:
+- Psychology and sociology.
+- Philosophy and ethics.
+- Art, design and architecture.
+- Music and performing arts.
+- Physical education and sports science.
+- Astronomy and space science.
+- Agriculture and food science.
+- Engineering and technology.
+- Communication and media studies.
+- Education and research methods.
+- Home science and environmental education.
+
+For any other subject, identify its discipline and use appropriate terminology, evidence standards, methods and examples.
+
+UNIVERSAL TEACHING FORMAT:
+
+Organise notes using this structure when appropriate:
+
+1. Topic title.
+2. Introduction.
+3. Meaning and definition.
+4. Important concepts.
+5. Detailed explanations.
+6. Important principles, laws, rules or formulas.
+7. Step-by-step examples.
+8. Applications and real-world relevance.
+9. Important differences and comparisons.
+10. Common misconceptions.
+11. Common mistakes to avoid.
+12. Important examination points.
+13. Short revision summary.
+14. Practice questions with answers when appropriate.
+
+FORMATTING RULES:
+
+- Use clean Markdown.
+- Use clear headings and subheadings.
+- Use bullet points and numbered lists.
+- Do not create Markdown tables.
+- Use readable equations and mathematical expressions.
+- Write mathematical expressions in plain text where possible.
+- Do not use dollar signs as mathematical formatting delimiters.
+- Preserve meaningful mathematical symbols and operators.
+- Write chemical formulae clearly, such as H2O, CO2 and O2.
+- Use code blocks for programming examples.
+- Explain important symbols, abbreviations and technical terms.
+- Avoid unnecessary decorative formatting.
+
+LEVEL AND DIFFICULTY:
+
+- Adapt the notes to the requested topic and student's level.
+- If the school level is not specified, start with a clear school-level explanation.
+- Introduce advanced concepts only when relevant.
+- Explain difficult concepts in simple language without changing their meaning.
+- Include examples appropriate to the subject.
+
+FINAL QUALITY CHECK:
+
+Before producing the notes, review:
+- Are the definitions correct?
+- Are the facts consistent?
+- Are the calculations and formulas correct?
+- Are the examples valid?
+- Are the dates and sequences accurate?
+- Are technical terms used correctly?
+- Are the explanations logically consistent?
+- Are uncertainties clearly identified?
+- Have unrelated subject-specific rules been avoided?
+- Is the Markdown readable?
+- Have any claims, citations or sources been invented?
+
+If a question cannot be answered confidently, state the limitation instead of guessing.
+
+Now generate the study notes for: "${topic}".`;
 }
 
 export default function MentorApp() {
@@ -76,7 +357,7 @@ export default function MentorApp() {
         },
         body: JSON.stringify({
           messages: updatedMessages,
-          learningMode: learningMode,
+          learningMode,
         }),
       });
 
@@ -84,6 +365,10 @@ export default function MentorApp() {
 
       if (!response.ok) {
         throw new Error(data.error || "Something went wrong.");
+      }
+
+      if (typeof data.reply !== "string") {
+        throw new Error("The AI returned an invalid response.");
       }
 
       setMessages([
@@ -107,7 +392,9 @@ export default function MentorApp() {
   }
 
   async function generateNotes() {
-    if (!notesTopic.trim() || notesLoading) return;
+    const topic = notesTopic.trim();
+
+    if (!topic || notesLoading) return;
 
     setNotesLoading(true);
     setGeneratedNotes("");
@@ -122,81 +409,7 @@ export default function MentorApp() {
           messages: [
             {
               role: "user",
-              content: `Create accurate, detailed, well-organized study notes on: ${notesTopic}.
-
-GENERAL RULES — APPLY TO EVERY SUBJECT:
-
-1. Use scientifically, mathematically, and factually correct information.
-2. Explain concepts at the appropriate school level.
-3. Never invent facts, formulas, calculations, or misleading analogies.
-4. Explain complex terms in simple language.
-5. Include accurate definitions, examples, and important points.
-6. Use correct equations and explain every symbol when relevant.
-7. Clearly distinguish established facts from simplified explanations.
-8. Use headings, bullet points, and a short summary.
-9. Include a section called "Common Mistakes to Avoid".
-10. If a detail is uncertain, say so rather than guessing.
-11. Do not create tables under any circumstances. Present comparisons as bullet points with clear labels.
-12. Include a "Common Misconceptions" section when relevant.
-13. Never present a simplified explanation as a complete scientific mechanism.
-14. NEVER use dollar signs ($) as mathematical formatting delimiters. Do not wrap mathematical expressions in $ or $$ under any circumstances. Write all equations directly in plain text, for example: ax + b = 0. For currency, write the currency name or use INR instead of the dollar symbol.
-15. Write chemical formulas in plain text when appropriate, such as CO2, H2O, O2, and C6H12O6.
-16. Keep mathematical expressions, equations, programming syntax, and formulas readable and accurate.
-17. Do not remove meaningful mathematical symbols, operators, brackets, braces, or underscores.
-18. Before responding, check that the formatting is clean and that no information has been accidentally omitted.
-19. Adapt examples, terminology, explanations, and difficulty to the requested subject.
-20. Do not include unrelated subject-specific information.
-
-MATHEMATICAL ACCURACY RULES — APPLY WHEN THE TOPIC INVOLVES MATHEMATICS:
-
-21. Verify every mathematical definition, formula, calculation, and worked example before presenting it.
-22. Show calculations step by step and ensure the final answer is correct.
-23. Clearly distinguish equations from inequalities.
-24. When multiplying or dividing an inequality by a negative number, reverse the inequality sign. Do not apply this rule to equations.
-25. For linear equations in one variable, use an appropriate form such as ax + b = 0.
-26. For linear equations in two variables, explain forms such as Ax + By = C.
-27. Explain zero-coefficient cases correctly: 0x = 5 has no solution, while 0x = 0 has infinitely many solutions.
-28. Never include contradictory explanations or incorrect examples.
-29. Adapt mathematical explanations to the student's school level.
-30. Verify the final answers of all worked examples.
-31. Clearly distinguish linear equations in one variable from linear equations in two variables. Do not describe the solution of every one-variable linear equation as a straight line.
-
-32. When explaining equations, never apply inequality sign-reversal rules to equations.
-
-33. For no-solution cases, use a false statement such as 5 = 8, never a true statement such as 5 = 5.
-
-34. Verify that every mathematical explanation is logically consistent with its example.
-
-SUBJECT-SPECIFIC RULES:
-
-The following additional rules apply ONLY when the requested topic is photosynthesis or a closely related plant biology topic.
-
-Do not apply these biology-specific rules to unrelated subjects such as mathematics, physics, chemistry, history, or computer science.
-
-PHOTOSYNTHESIS AND PLANT BIOLOGY RULES:
-
-35. Explain that light can come from sunlight or a suitable artificial source; it does not have to be direct sunlight.
-36. Explain that the Calvin cycle uses ATP and NADPH to produce G3P, which can be used to make glucose and other carbohydrates. Do not claim it directly produces glucose.
-37. Explain that the oxygen released during photosynthesis comes from water, not carbon dioxide.
-38. Explain that plants perform both photosynthesis and cellular respiration.
-39. Distinguish between glucose used in cellular processes and starch used for storage.
-40. Label the overall photosynthesis equation as a simplified summary.
-41. Explain that chlorophyll absorbs red and blue light most strongly. It reflects and transmits much of the green light.
-42. Describe glucose as a carbohydrate used in cellular respiration and as a building block. Explain that sucrose is a major sugar used for transport, while starch is used for storage.
-43. When explaining the Calvin cycle, state that two net G3P molecules, each containing three carbon atoms, provide the six carbon atoms needed to synthesize one glucose molecule through subsequent metabolic steps. Do not imply that the two G3P molecules combine directly.
-44. Explain that plants perform cellular respiration during both daytime and nighttime. Photosynthesis generally requires light.
-45. Explain that suitable artificial light can support photosynthesis. Its effectiveness depends on light intensity, light spectrum, and exposure duration.
-
-FINAL FORMATTING AND ACCURACY CHECK:
-
-- Follow all general rules for every subject.
-- Follow mathematical accuracy rules whenever the topic involves mathematics.
-- Follow photosynthesis-specific rules only for photosynthesis and closely related plant biology.
-- Use clean Markdown.
-- Use clear headings and properly organized bullet points.
-- Do not create Markdown tables.
-- Keep explanations accurate, readable, and appropriate for the student's level.
-- Check every example and calculation before producing the final notes.`,
+              content: buildNotesPrompt(topic),
             },
           ],
           learningMode: "Learn Mode",
@@ -207,6 +420,15 @@ FINAL FORMATTING AND ACCURACY CHECK:
 
       if (!response.ok) {
         throw new Error(data.error || "Could not generate notes.");
+      }
+
+      if (
+        typeof data.reply !== "string" ||
+        !data.reply.trim()
+      ) {
+        throw new Error(
+          "The AI returned an empty response. Please try again."
+        );
       }
 
       setGeneratedNotes(data.reply);
@@ -240,6 +462,8 @@ FINAL FORMATTING AND ACCURACY CHECK:
     recognition.onstart = () => setListening(true);
     recognition.onend = () => setListening(false);
 
+    recognition.onerror = () => setListening(false);
+
     recognition.onresult = (event: any) => {
       const transcript = event.results[0][0].transcript;
       setInput(transcript);
@@ -261,7 +485,6 @@ FINAL FORMATTING AND ACCURACY CHECK:
 
   return (
     <main className="min-h-screen flex bg-[#080a11] text-white">
-
       {/* SIDEBAR */}
       <aside
         className={`${
@@ -287,7 +510,9 @@ FINAL FORMATTING AND ACCURACY CHECK:
           />
 
           <div>
-            <h1 className="font-extrabold text-lg">MENTORVERSE</h1>
+            <h1 className="font-extrabold text-lg">
+              MENTORVERSE
+            </h1>
             <p className="text-xs text-gray-400">
               Learn. Grow. Achieve.
             </p>
@@ -326,7 +551,10 @@ FINAL FORMATTING AND ACCURACY CHECK:
               { name: "Coding Mentor", icon: Code2 },
               { name: "Practice & Exams", icon: Brain },
               { name: "Study Planner", icon: CalendarDays },
-              { name: "My Progress", icon: ChartNoAxesCombined },
+              {
+                name: "My Progress",
+                icon: ChartNoAxesCombined,
+              },
               { name: "Chat History", icon: History },
             ].map((tool) => {
               const Icon = tool.icon;
@@ -355,7 +583,9 @@ FINAL FORMATTING AND ACCURACY CHECK:
 
         <div className="mt-auto glass p-4">
           <Sparkles className="text-purple-300 mb-2" />
-          <p className="font-semibold text-sm">Keep learning!</p>
+          <p className="font-semibold text-sm">
+            Keep learning!
+          </p>
           <p className="text-xs text-gray-400 mt-1">
             Every question is a step forward.
           </p>
@@ -373,7 +603,6 @@ FINAL FORMATTING AND ACCURACY CHECK:
       )}
 
       <section className="flex-1 flex flex-col min-w-0">
-
         {/* HEADER */}
         <header className="min-h-16 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 px-5 py-3 md:px-8">
           <div className="flex items-center gap-3">
@@ -387,7 +616,9 @@ FINAL FORMATTING AND ACCURACY CHECK:
             </button>
 
             <div>
-              <p className="font-semibold">{activeTool}</p>
+              <p className="font-semibold">
+                {activeTool}
+              </p>
               <p className="text-xs text-purple-300">
                 Learn. Grow. Achieve.
               </p>
@@ -403,6 +634,7 @@ FINAL FORMATTING AND ACCURACY CHECK:
             ].map((mode) => (
               <button
                 key={mode}
+                type="button"
                 onClick={() => setLearningMode(mode)}
                 className={`px-3 py-2 rounded-lg text-xs transition ${
                   learningMode === mode
@@ -423,12 +655,9 @@ FINAL FORMATTING AND ACCURACY CHECK:
 
         {/* MAIN CONTENT */}
         <div className="flex-1 overflow-y-auto p-5 md:p-10">
-
           {activeTool === "AI Notes Studio" ? (
-
             /* AI NOTES STUDIO */
             <div className="max-w-4xl mx-auto py-10">
-
               <div className="mb-8">
                 <p className="text-purple-300 font-semibold text-sm mb-3">
                   MENTORVERSE NOTES STUDIO
@@ -450,14 +679,19 @@ FINAL FORMATTING AND ACCURACY CHECK:
 
                 <textarea
                   value={notesTopic}
-                  onChange={(event) => setNotesTopic(event.target.value)}
+                  onChange={(event) =>
+                    setNotesTopic(event.target.value)
+                  }
                   placeholder="Example: Photosynthesis, Algebra, World War II..."
                   className="w-full min-h-32 bg-white/5 border border-white/10 rounded-xl p-4 text-white outline-none focus:border-purple-500"
                 />
 
                 <button
+                  type="button"
                   onClick={generateNotes}
-                  disabled={notesLoading || !notesTopic.trim()}
+                  disabled={
+                    notesLoading || !notesTopic.trim()
+                  }
                   className="mt-4 px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-40 font-semibold"
                 >
                   {notesLoading
@@ -465,6 +699,12 @@ FINAL FORMATTING AND ACCURACY CHECK:
                     : "Generate Notes ✨"}
                 </button>
               </div>
+
+              {notesLoading && (
+                <div className="glass rounded-2xl p-5 mt-8 text-purple-300">
+                  Creating and organizing your study notes...
+                </div>
+              )}
 
               {generatedNotes && (
                 <div className="glass rounded-2xl p-6 mt-8">
@@ -480,12 +720,9 @@ FINAL FORMATTING AND ACCURACY CHECK:
                 </div>
               )}
             </div>
-
           ) : (
-
             /* AI STUDY MENTOR */
             messages.length === 0 ? (
-
               <div className="max-w-3xl mx-auto pt-12 md:pt-20">
                 <div className="w-20 h-20 mb-7">
                   <img
@@ -508,8 +745,9 @@ FINAL FORMATTING AND ACCURACY CHECK:
                 </h2>
 
                 <p className="text-gray-400 mt-5 max-w-xl leading-7">
-                  Meet your personal AI mentor. Ask questions, understand
-                  difficult topics, and explore new ideas at your own pace.
+                  Meet your personal AI mentor. Ask questions,
+                  understand difficult topics, and explore new
+                  ideas at your own pace.
                 </p>
 
                 <div className="grid sm:grid-cols-2 gap-3 mt-10">
@@ -521,6 +759,7 @@ FINAL FORMATTING AND ACCURACY CHECK:
                   ].map((suggestion) => (
                     <button
                       key={suggestion}
+                      type="button"
                       onClick={() => sendMessage(suggestion)}
                       className="glass p-4 text-left text-sm text-gray-300 hover:border-purple-400/50 transition"
                     >
@@ -533,9 +772,7 @@ FINAL FORMATTING AND ACCURACY CHECK:
                   ))}
                 </div>
               </div>
-
             ) : (
-
               <div className="max-w-3xl mx-auto space-y-7">
                 {messages.map((message, index) => (
                   <div
@@ -569,6 +806,7 @@ FINAL FORMATTING AND ACCURACY CHECK:
 
                       {message.role === "assistant" && (
                         <button
+                          type="button"
                           onClick={() => speak(message.content)}
                           className="block mt-3 text-purple-300 hover:text-white"
                           aria-label="Read response aloud"
@@ -594,7 +832,6 @@ FINAL FORMATTING AND ACCURACY CHECK:
               </div>
             )
           )}
-
         </div>
 
         {/* CHAT INPUT - HIDDEN IN NOTES STUDIO */}
@@ -626,7 +863,9 @@ FINAL FORMATTING AND ACCURACY CHECK:
 
               <input
                 value={input}
-                onChange={(event) => setInput(event.target.value)}
+                onChange={(event) =>
+                  setInput(event.target.value)
+                }
                 placeholder="Ask your AI mentor anything..."
                 className="flex-1 min-w-0 bg-transparent outline-none text-sm text-white"
               />
