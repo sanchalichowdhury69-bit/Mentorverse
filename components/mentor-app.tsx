@@ -125,6 +125,15 @@ Follow these rules:
 8. Include headings, bullet points, and a short summary.
 9. Add a section called "Common Mistakes to Avoid".
 10. If a detail is uncertain, say so rather than guessing.
+11. For photosynthesis, explain that light can come from sunlight or a suitable artificial source; it does not have to be direct sunlight.
+12. Explain that the Calvin cycle uses ATP and NADPH to produce G3P, which can be used to make glucose and other carbohydrates. Do not claim it directly produces glucose.
+13. Explain that the oxygen released during photosynthesis comes from water, not carbon dioxide.
+14. Explain that plants perform both photosynthesis and cellular respiration.
+15. Distinguish between glucose used for energy and starch used for storage.
+16. Label the overall photosynthesis equation as a simplified summary.
+17. Use correctly formatted Markdown tables, with a header row and separator row.
+18. Include a "Common Misconceptions" section when relevant.
+19. Never present a simplified explanation as a complete scientific mechanism.
 
 Format the answer in clean Markdown.`,
             },
