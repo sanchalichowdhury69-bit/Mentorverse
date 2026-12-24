@@ -32,12 +32,7 @@ type Message = {
 };
 
 function formatStudyNotes(text: string) {
-  return text
-    .replace(/\$/g, "")
-    .replace(/\\_/g, "_")
-    .replace(/[{}]/g, "")
-    .replace(/_(?=\d)/g, "")
-    .replace(/\\\|/g, "|");
+  return text.replace(/\\\|/g, "|");
 }
 
 export default function MentorApp() {
@@ -125,9 +120,9 @@ export default function MentorApp() {
 
 GENERAL RULES — APPLY TO EVERY SUBJECT:
 
-1. Use scientifically and factually correct information.
+1. Use scientifically, mathematically, and factually correct information.
 2. Explain concepts at the appropriate school level.
-3. Never invent facts or misleading analogies.
+3. Never invent facts, formulas, calculations, or misleading analogies.
 4. Explain complex terms in simple language.
 5. Include accurate definitions, examples, and important points.
 6. Use correct equations and explain every symbol when relevant.
@@ -135,16 +130,29 @@ GENERAL RULES — APPLY TO EVERY SUBJECT:
 8. Use headings, bullet points, and a short summary.
 9. Include a section called "Common Mistakes to Avoid".
 10. If a detail is uncertain, say so rather than guessing.
-11. Do not create tables under any circumstances. Present every comparison as bullet points with clear labels.
+11. Do not create tables under any circumstances. Present comparisons as bullet points with clear labels.
 12. Include a "Common Misconceptions" section when relevant.
 13. Never present a simplified explanation as a complete scientific mechanism.
-14. Never use LaTeX, dollar signs ($), or mathematical delimiters.
-15. Write chemical formulas in plain text, such as CO2, H2O, O2, and C6H12O6.
-16. Write mathematical expressions in simple, readable plain text.
-17. Never use unnecessary underscores, backslashes, or curly braces in formulas.
-18. Before responding, verify that there are no Markdown tables, LaTeX expressions, dollar signs, or unnecessary formatting characters.
+14. Avoid LaTeX and mathematical delimiters. Use readable plain-text mathematical expressions.
+15. Write chemical formulas in plain text when appropriate, such as CO2, H2O, O2, and C6H12O6.
+16. Keep mathematical expressions, equations, programming syntax, and formulas readable and accurate.
+17. Do not remove meaningful mathematical symbols, operators, brackets, braces, or underscores.
+18. Before responding, check that the formatting is clean and that no information has been accidentally omitted.
 19. Adapt examples, terminology, explanations, and difficulty to the requested subject.
 20. Do not include unrelated subject-specific information.
+
+MATHEMATICAL ACCURACY RULES — APPLY WHEN THE TOPIC INVOLVES MATHEMATICS:
+
+21. Verify every mathematical definition, formula, calculation, and worked example before presenting it.
+22. Show calculations step by step and ensure the final answer is correct.
+23. Clearly distinguish equations from inequalities.
+24. When multiplying or dividing an inequality by a negative number, reverse the inequality sign. Do not apply this rule to equations.
+25. For linear equations in one variable, use an appropriate form such as ax + b = 0.
+26. For linear equations in two variables, explain forms such as Ax + By = C.
+27. Explain zero-coefficient cases correctly: 0x = 5 has no solution, while 0x = 0 has infinitely many solutions.
+28. Never include contradictory explanations or incorrect examples.
+29. Adapt mathematical explanations to the student's school level.
+30. Verify the final answers of all worked examples.
 
 SUBJECT-SPECIFIC RULES:
 
@@ -154,26 +162,28 @@ Do not apply these biology-specific rules to unrelated subjects such as mathemat
 
 PHOTOSYNTHESIS AND PLANT BIOLOGY RULES:
 
-21. Explain that light can come from sunlight or a suitable artificial source; it does not have to be direct sunlight.
-22. Explain that the Calvin cycle uses ATP and NADPH to produce G3P, which can be used to make glucose and other carbohydrates. Do not claim it directly produces glucose.
-23. Explain that the oxygen released during photosynthesis comes from water, not carbon dioxide.
-24. Explain that plants perform both photosynthesis and cellular respiration.
-25. Distinguish between glucose used in cellular processes and starch used for storage.
-26. Label the overall photosynthesis equation as a simplified summary.
-27. Explain that chlorophyll absorbs red and blue light most strongly. It reflects and transmits much of the green light. Never state that it usually absorbs green light.
-28. Describe glucose as a carbohydrate used in cellular respiration and as a building block. Explain that sucrose is a major sugar used for transport, while starch is used for storage.
-29. When explaining the Calvin cycle, state that two net G3P molecules, each containing three carbon atoms, provide the six carbon atoms needed to synthesize one glucose molecule through subsequent metabolic steps. Do not imply that the two G3P molecules combine directly.
-30. Explain that plants perform cellular respiration during both daytime and nighttime. Photosynthesis generally requires light.
-31. Explain that suitable artificial light can support photosynthesis. Its effectiveness depends on light intensity, light spectrum, and exposure duration.
+31. Explain that light can come from sunlight or a suitable artificial source; it does not have to be direct sunlight.
+32. Explain that the Calvin cycle uses ATP and NADPH to produce G3P, which can be used to make glucose and other carbohydrates. Do not claim it directly produces glucose.
+33. Explain that the oxygen released during photosynthesis comes from water, not carbon dioxide.
+34. Explain that plants perform both photosynthesis and cellular respiration.
+35. Distinguish between glucose used in cellular processes and starch used for storage.
+36. Label the overall photosynthesis equation as a simplified summary.
+37. Explain that chlorophyll absorbs red and blue light most strongly. It reflects and transmits much of the green light.
+38. Describe glucose as a carbohydrate used in cellular respiration and as a building block. Explain that sucrose is a major sugar used for transport, while starch is used for storage.
+39. When explaining the Calvin cycle, state that two net G3P molecules, each containing three carbon atoms, provide the six carbon atoms needed to synthesize one glucose molecule through subsequent metabolic steps. Do not imply that the two G3P molecules combine directly.
+40. Explain that plants perform cellular respiration during both daytime and nighttime. Photosynthesis generally requires light.
+41. Explain that suitable artificial light can support photosynthesis. Its effectiveness depends on light intensity, light spectrum, and exposure duration.
 
-FINAL FORMATTING CHECK:
+FINAL FORMATTING AND ACCURACY CHECK:
 
 - Follow all general rules for every subject.
-- Follow the photosynthesis-specific rules only for photosynthesis and closely related plant biology.
+- Follow mathematical accuracy rules whenever the topic involves mathematics.
+- Follow photosynthesis-specific rules only for photosynthesis and closely related plant biology.
 - Use clean Markdown.
 - Use clear headings and properly organized bullet points.
 - Do not create Markdown tables.
-- Keep explanations accurate, readable, and appropriate for the student's level.`,
+- Keep explanations accurate, readable, and appropriate for the student's level.
+- Check every example and calculation before producing the final notes.`,
             },
           ],
           learningMode: "Learn Mode",
