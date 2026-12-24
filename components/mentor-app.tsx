@@ -32,7 +32,13 @@ type Message = {
 };
 
 function formatStudyNotes(text: string) {
-  return text.replace(/\\\|/g, "|");
+  return text
+    .replace(/\$/g, "")
+    .replace(/\\\(/g, "")
+    .replace(/\\\)/g, "")
+    .replace(/\\\[/g, "")
+    .replace(/\\\]/g, "")
+    .replace(/\\\|/g, "|");
 }
 
 export default function MentorApp() {
@@ -133,7 +139,7 @@ GENERAL RULES — APPLY TO EVERY SUBJECT:
 11. Do not create tables under any circumstances. Present comparisons as bullet points with clear labels.
 12. Include a "Common Misconceptions" section when relevant.
 13. Never present a simplified explanation as a complete scientific mechanism.
-14. Avoid LaTeX and mathematical delimiters. Use readable plain-text mathematical expressions.
+14. NEVER use dollar signs ($) as mathematical formatting delimiters. Do not wrap mathematical expressions in $ or $$ under any circumstances. Write all equations directly in plain text, for example: ax + b = 0. For currency, write the currency name or use INR instead of the dollar symbol.
 15. Write chemical formulas in plain text when appropriate, such as CO2, H2O, O2, and C6H12O6.
 16. Keep mathematical expressions, equations, programming syntax, and formulas readable and accurate.
 17. Do not remove meaningful mathematical symbols, operators, brackets, braces, or underscores.
