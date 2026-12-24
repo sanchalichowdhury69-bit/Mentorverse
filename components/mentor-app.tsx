@@ -196,9 +196,13 @@ export default function MentorApp() {
         <div className="flex-1 overflow-y-auto p-5 md:p-10">
           {messages.length === 0 ? (
             <div className="max-w-3xl mx-auto pt-12 md:pt-20">
-              <div className="w-16 h-16 rounded-2xl bg-purple-500/20 text-purple-300 flex items-center justify-center mb-7 glowing">
-                <Bot size={34} />
-              </div>
+              <div className="w-20 h-20 mb-7">
+  <img
+    src="/Mentorverse_%20Learn,%20Grow,%20Achieve.png"
+    alt="MENTORVERSE"
+    className="w-full h-full object-contain"
+  />
+</div>
 
               <p className="text-purple-300 font-semibold mb-3">
                 WELCOME TO YOUR LEARNING UNIVERSE
