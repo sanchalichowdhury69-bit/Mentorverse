@@ -12,6 +12,7 @@ import {
   Volume2,
   Plus,
   Menu,
+  X,
   Bot,
   User,
   StopCircle,
@@ -35,6 +36,7 @@ export default function MentorApp() {
   const [loading, setLoading] = useState(false);
   const [listening, setListening] = useState(false);
   const [learningMode, setLearningMode] = useState("Learn Mode");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   async function sendMessage(text = input) {
     const question = text.trim();
@@ -118,7 +120,21 @@ export default function MentorApp() {
 
   return (
     <main className="min-h-screen flex bg-[#080a11] text-white">
-      <aside className="hidden md:flex w-64 flex-col border-r border-white/10 p-5">
+      <aside
+  className={`${
+    sidebarOpen ? "flex" : "hidden"
+  } md:flex fixed md:static inset-y-0 left-0 z-50 w-72 md:w-64 flex-col border-r border-white/10 p-5 bg-[#080a11]`}
+>
+        <div className="flex justify-end md:hidden mb-3">
+  <button
+    type="button"
+    onClick={() => setSidebarOpen(false)}
+    className="text-gray-400 hover:text-white"
+    aria-label="Close navigation menu"
+  >
+    <X size={23} />
+  </button>
+</div>
         <div className="flex items-center gap-3 mb-10">
           <img
   src="/Mentorverse_%20Learn,%20Grow,%20Achieve.png"
@@ -206,11 +222,26 @@ export default function MentorApp() {
         </div>
       </aside>
 
+      {sidebarOpen && (
+  <button
+    type="button"
+    onClick={() => setSidebarOpen(false)}
+    className="fixed inset-0 bg-black/60 z-40 md:hidden"
+    aria-label="Close navigation menu"
+  />
+)}
       <section className="flex-1 flex flex-col min-w-0">
         
 <header className="min-h-16 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 px-5 py-3 md:px-8">
   <div className="flex items-center gap-3">
-    <Menu className="md:hidden text-gray-400" />
+    <button
+  type="button"
+  onClick={() => setSidebarOpen(true)}
+  className="md:hidden text-gray-400"
+  aria-label="Open navigation menu"
+>
+  <Menu size={23} />
+</button>
     <div>
       <p className="font-semibold">AI Study Mentor</p>
       <p className="text-xs text-purple-300">Learn. Grow. Achieve.</p>
