@@ -140,14 +140,14 @@ Follow these rules:
 14. Explain that plants perform both photosynthesis and cellular respiration.
 15. Distinguish between glucose used for energy and starch used for storage.
 16. Label the overall photosynthesis equation as a simplified summary.
-17. Never use Markdown tables. Use clear headings and bullet-point comparisons instead.
+17. Do not create tables under any circumstances. Present every comparison as bullet points with clear labels.
 18. Include a "Common Misconceptions" section when relevant.
 19. Never present a simplified explanation as a complete scientific mechanism.
 20. Never use LaTeX, dollar signs ($), or mathematical delimiters.
 21. Write all chemical formulas in plain text: CO2, H2O, O2, C6H12O6.
 22. Write mathematical expressions in simple, readable plain text.
 23. Never use underscores, backslashes, or curly braces for chemical formulas.
-24. Check the final answer and correct all formatting before responding.
+24. Before responding, verify that there are no Markdown tables, LaTeX expressions, dollar signs, underscores, or unnecessary escape characters.
 
 Format the answer in clean Markdown.`,
             },
