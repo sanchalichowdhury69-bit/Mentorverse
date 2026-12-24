@@ -91,7 +91,7 @@ ${modeInstructions[parsed.data.learningMode]}`,
         },
         body: JSON.stringify({
           messages,
-          max_tokens: 2048,
+          max_tokens: 9999,
         }),
       }
     );
