@@ -164,7 +164,7 @@ export default function MentorApp() {
     <Menu className="md:hidden text-gray-400" />
     <div>
       <p className="font-semibold">AI Study Mentor</p>
-      <p className="text-xs text-green-400">Your learning companion</p>
+      <p className="text-xs text-purple-300">Learn. Grow. Achieve.</p>
     </div>
   </div>
 
