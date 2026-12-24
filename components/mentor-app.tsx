@@ -120,7 +120,7 @@ export default function MentorApp() {
 />
           <div>
             <h1 className="font-extrabold text-lg">MENTORVERSE</h1>
-            <p className="text-xs text-gray-400">Your AI learning universe</p>
+            <p className="text-xs text-gray-400">Learn. Grow. Achieve.</p>
           </div>
         </div>
 
