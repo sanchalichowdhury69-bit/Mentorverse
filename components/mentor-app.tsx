@@ -12,7 +12,6 @@ import {
   Volume2,
   Plus,
   Menu,
-  GraduationCap,
   Bot,
   User,
   StopCircle,
@@ -114,9 +113,11 @@ export default function MentorApp() {
     <main className="min-h-screen flex bg-[#080a11] text-white">
       <aside className="hidden md:flex w-64 flex-col border-r border-white/10 p-5">
         <div className="flex items-center gap-3 mb-10">
-          <div className="w-10 h-10 rounded-xl bg-purple-500 flex items-center justify-center">
-            <GraduationCap size={23} />
-          </div>
+          <img
+  src="/Mentorverse_%20Learn,%20Grow,%20Achieve.png"
+  alt="MENTORVERSE Logo"
+  className="w-10 h-10 rounded-xl object-contain"
+/>
           <div>
             <h1 className="font-extrabold text-lg">MENTORVERSE</h1>
             <p className="text-xs text-gray-400">Your AI learning universe</p>
