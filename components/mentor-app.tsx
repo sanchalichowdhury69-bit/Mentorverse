@@ -15,6 +15,13 @@ import {
   Bot,
   User,
   StopCircle,
+  NotebookPen,
+FileText,
+Code2,
+Brain,
+CalendarDays,
+ChartNoAxesCombined,
+History,
 } from "lucide-react";
 
 type Message = {
@@ -135,17 +142,59 @@ export default function MentorApp() {
           <p className="text-xs uppercase tracking-widest text-gray-500 mb-4">
             Learning tools
           </p>
-          <div className="space-y-4 text-sm text-gray-300">
-            <div className="flex items-center gap-3">
-              <BookOpen size={17} /> AI Study Mentor
-            </div>
-            <div className="flex items-center gap-3">
-              <ImageIcon size={17} /> Image Questions
-            </div>
-            <div className="flex items-center gap-3">
-              <Mic size={17} /> Voice Learning
-            </div>
-          </div>
+      <div className="space-y-5 text-sm text-gray-300">
+
+  <div className="flex items-center gap-3">
+    <BookOpen size={17} />
+    AI Study Mentor
+  </div>
+
+  <div className="flex items-center gap-3">
+    <NotebookPen size={17} />
+    AI Notes Studio
+  </div>
+
+  <div className="flex items-center gap-3">
+    <ImageIcon size={17} />
+    Image Questions
+  </div>
+
+  <div className="flex items-center gap-3">
+    <FileText size={17} />
+    PDF Assistant
+  </div>
+
+  <div className="flex items-center gap-3">
+    <Mic size={17} />
+    Voice Learning
+  </div>
+
+  <div className="flex items-center gap-3">
+    <Code2 size={17} />
+    Coding Mentor
+  </div>
+
+  <div className="flex items-center gap-3">
+    <Brain size={17} />
+    Practice & Exams
+  </div>
+
+  <div className="flex items-center gap-3">
+    <CalendarDays size={17} />
+    Study Planner
+  </div>
+
+  <div className="flex items-center gap-3">
+    <ChartNoAxesCombined size={17} />
+    My Progress
+  </div>
+
+  <div className="flex items-center gap-3">
+    <History size={17} />
+    Chat History
+  </div>
+
+</div>
         </div>
 
         <div className="mt-auto glass p-4">
