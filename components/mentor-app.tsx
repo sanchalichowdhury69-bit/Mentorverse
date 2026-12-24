@@ -112,17 +112,21 @@ export default function MentorApp() {
           messages: [
             {
               role: "user",
-              content: `Create detailed, well-organized study notes about: ${notesTopic}.
+              content: `Create accurate, detailed, well-organized study notes on: ${notesTopic}.
 
-Include:
-1. A clear title
-2. Introduction
-3. Important concepts
-4. Detailed explanations
-5. Key points to remember
-6. A short conclusion
+Follow these rules:
+1. Use scientifically and factually correct information.
+2. Explain concepts at the appropriate school level.
+3. Never invent facts or misleading analogies.
+4. Explain complex terms in simple language.
+5. Include accurate definitions, examples, and important points.
+6. Use correct equations and explain every symbol.
+7. Clearly distinguish established facts from simplified explanations.
+8. Include headings, bullet points, and a short summary.
+9. Add a section called "Common Mistakes to Avoid".
+10. If a detail is uncertain, say so rather than guessing.
 
-Use clear headings, bullet points and simple language.`,
+Format the answer in clean Markdown.`,
             },
           ],
           learningMode: "Learn Mode",
