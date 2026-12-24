@@ -134,6 +134,11 @@ Follow these rules:
 17. Use correctly formatted Markdown tables, with a header row and separator row.
 18. Include a "Common Misconceptions" section when relevant.
 19. Never present a simplified explanation as a complete scientific mechanism.
+20. Do not use LaTeX, dollar signs ($), or mathematical delimiters for equations or scientific notation.
+21. Write chemical formulas in plain text, such as CO2, H2O, O2, and C6H12O6.
+22. Write mathematical expressions in simple, readable plain text.
+23. Never use escaped pipe symbols (\\|) in Markdown tables.
+24. Prefer bullet-point comparisons instead of tables if a table cannot be formatted correctly.
 
 Format the answer in clean Markdown.`,
             },
