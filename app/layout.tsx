@@ -15,6 +15,9 @@ export const metadata: Metadata = {
     "personalised learning",
     "MENTORVERSE"
   ],
+  icons: {
+    icon: "/Mentorverse_%20Learn,%20Grow,%20Achieve.png",
+  },
 };
 
 export default function RootLayout({
