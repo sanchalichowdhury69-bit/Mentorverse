@@ -37,6 +37,7 @@ export default function MentorApp() {
   const [listening, setListening] = useState(false);
   const [learningMode, setLearningMode] = useState("Learn Mode");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [activeTool, setActiveTool] = useState("AI Study Mentor");
 
   async function sendMessage(text = input) {
     const question = text.trim();
@@ -158,57 +159,41 @@ export default function MentorApp() {
           <p className="text-xs uppercase tracking-widest text-gray-500 mb-4">
             Learning tools
           </p>
-      <div className="space-y-5 text-sm text-gray-300">
+      <div className="space-y-2 text-sm text-gray-300">
 
-  <div className="flex items-center gap-3">
-    <BookOpen size={17} />
-    AI Study Mentor
-  </div>
+  {[
+    { name: "AI Study Mentor", icon: BookOpen },
+    { name: "AI Notes Studio", icon: NotebookPen },
+    { name: "Image Questions", icon: ImageIcon },
+    { name: "PDF Assistant", icon: FileText },
+    { name: "Voice Learning", icon: Mic },
+    { name: "Coding Mentor", icon: Code2 },
+    { name: "Practice & Exams", icon: Brain },
+    { name: "Study Planner", icon: CalendarDays },
+    { name: "My Progress", icon: ChartNoAxesCombined },
+    { name: "Chat History", icon: History },
+  ].map((tool) => {
+    const Icon = tool.icon;
 
-  <div className="flex items-center gap-3">
-    <NotebookPen size={17} />
-    AI Notes Studio
-  </div>
-
-  <div className="flex items-center gap-3">
-    <ImageIcon size={17} />
-    Image Questions
-  </div>
-
-  <div className="flex items-center gap-3">
-    <FileText size={17} />
-    PDF Assistant
-  </div>
-
-  <div className="flex items-center gap-3">
-    <Mic size={17} />
-    Voice Learning
-  </div>
-
-  <div className="flex items-center gap-3">
-    <Code2 size={17} />
-    Coding Mentor
-  </div>
-
-  <div className="flex items-center gap-3">
-    <Brain size={17} />
-    Practice & Exams
-  </div>
-
-  <div className="flex items-center gap-3">
-    <CalendarDays size={17} />
-    Study Planner
-  </div>
-
-  <div className="flex items-center gap-3">
-    <ChartNoAxesCombined size={17} />
-    My Progress
-  </div>
-
-  <div className="flex items-center gap-3">
-    <History size={17} />
-    Chat History
-  </div>
+    return (
+      <button
+        key={tool.name}
+        type="button"
+        onClick={() => {
+          setActiveTool(tool.name);
+          setSidebarOpen(false);
+        }}
+        className={`w-full flex items-center gap-3 p-3 rounded-xl text-left transition ${
+          activeTool === tool.name
+            ? "bg-purple-600/20 text-purple-300 border border-purple-500/30"
+            : "hover:bg-white/10 text-gray-300"
+        }`}
+      >
+        <Icon size={17} />
+        {tool.name}
+      </button>
+    );
+  })}
 
 </div>
         </div>
@@ -243,7 +228,7 @@ export default function MentorApp() {
   <Menu size={23} />
 </button>
     <div>
-      <p className="font-semibold">AI Study Mentor</p>
+      <p className="font-semibold">{activeTool}</p>
       <p className="text-xs text-purple-300">Learn. Grow. Achieve.</p>
     </div>
   </div>
