@@ -31,6 +31,15 @@ type Message = {
   content: string;
 };
 
+function formatStudyNotes(text: string) {
+  return text
+    .replace(/\$/g, "")
+    .replace(/\\_/g, "_")
+    .replace(/[{}]/g, "")
+    .replace(/_(?=\d)/g, "")
+    .replace(/\\\|/g, "|");
+}
+
 export default function MentorApp() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
@@ -131,14 +140,14 @@ Follow these rules:
 14. Explain that plants perform both photosynthesis and cellular respiration.
 15. Distinguish between glucose used for energy and starch used for storage.
 16. Label the overall photosynthesis equation as a simplified summary.
-17. Use correctly formatted Markdown tables, with a header row and separator row.
+17. Never use Markdown tables. Use clear headings and bullet-point comparisons instead.
 18. Include a "Common Misconceptions" section when relevant.
 19. Never present a simplified explanation as a complete scientific mechanism.
-20. Do not use LaTeX, dollar signs ($), or mathematical delimiters for equations or scientific notation.
-21. Write chemical formulas in plain text, such as CO2, H2O, O2, and C6H12O6.
+20. Never use LaTeX, dollar signs ($), or mathematical delimiters.
+21. Write all chemical formulas in plain text: CO2, H2O, O2, C6H12O6.
 22. Write mathematical expressions in simple, readable plain text.
-23. Never use escaped pipe symbols (\\|) in Markdown tables.
-24. Prefer bullet-point comparisons instead of tables if a table cannot be formatted correctly.
+23. Never use underscores, backslashes, or curly braces for chemical formulas.
+24. Check the final answer and correct all formatting before responding.
 
 Format the answer in clean Markdown.`,
             },
@@ -411,7 +420,9 @@ Format the answer in clean Markdown.`,
                   </h3>
 
                   <div className="prose prose-invert max-w-none">
-                    <ReactMarkdown>{generatedNotes}</ReactMarkdown>
+                    <ReactMarkdown>
+  {formatStudyNotes(generatedNotes)}
+</ReactMarkdown>
                   </div>
                 </div>
               )}
