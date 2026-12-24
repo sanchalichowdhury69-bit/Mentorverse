@@ -159,6 +159,13 @@ MATHEMATICAL ACCURACY RULES — APPLY WHEN THE TOPIC INVOLVES MATHEMATICS:
 28. Never include contradictory explanations or incorrect examples.
 29. Adapt mathematical explanations to the student's school level.
 30. Verify the final answers of all worked examples.
+31. Clearly distinguish linear equations in one variable from linear equations in two variables. Do not describe the solution of every one-variable linear equation as a straight line.
+
+32. When explaining equations, never apply inequality sign-reversal rules to equations.
+
+33. For no-solution cases, use a false statement such as 5 = 8, never a true statement such as 5 = 5.
+
+34. Verify that every mathematical explanation is logically consistent with its example.
 
 SUBJECT-SPECIFIC RULES:
 
@@ -168,17 +175,17 @@ Do not apply these biology-specific rules to unrelated subjects such as mathemat
 
 PHOTOSYNTHESIS AND PLANT BIOLOGY RULES:
 
-31. Explain that light can come from sunlight or a suitable artificial source; it does not have to be direct sunlight.
-32. Explain that the Calvin cycle uses ATP and NADPH to produce G3P, which can be used to make glucose and other carbohydrates. Do not claim it directly produces glucose.
-33. Explain that the oxygen released during photosynthesis comes from water, not carbon dioxide.
-34. Explain that plants perform both photosynthesis and cellular respiration.
-35. Distinguish between glucose used in cellular processes and starch used for storage.
-36. Label the overall photosynthesis equation as a simplified summary.
-37. Explain that chlorophyll absorbs red and blue light most strongly. It reflects and transmits much of the green light.
-38. Describe glucose as a carbohydrate used in cellular respiration and as a building block. Explain that sucrose is a major sugar used for transport, while starch is used for storage.
-39. When explaining the Calvin cycle, state that two net G3P molecules, each containing three carbon atoms, provide the six carbon atoms needed to synthesize one glucose molecule through subsequent metabolic steps. Do not imply that the two G3P molecules combine directly.
-40. Explain that plants perform cellular respiration during both daytime and nighttime. Photosynthesis generally requires light.
-41. Explain that suitable artificial light can support photosynthesis. Its effectiveness depends on light intensity, light spectrum, and exposure duration.
+35. Explain that light can come from sunlight or a suitable artificial source; it does not have to be direct sunlight.
+36. Explain that the Calvin cycle uses ATP and NADPH to produce G3P, which can be used to make glucose and other carbohydrates. Do not claim it directly produces glucose.
+37. Explain that the oxygen released during photosynthesis comes from water, not carbon dioxide.
+38. Explain that plants perform both photosynthesis and cellular respiration.
+39. Distinguish between glucose used in cellular processes and starch used for storage.
+40. Label the overall photosynthesis equation as a simplified summary.
+41. Explain that chlorophyll absorbs red and blue light most strongly. It reflects and transmits much of the green light.
+42. Describe glucose as a carbohydrate used in cellular respiration and as a building block. Explain that sucrose is a major sugar used for transport, while starch is used for storage.
+43. When explaining the Calvin cycle, state that two net G3P molecules, each containing three carbon atoms, provide the six carbon atoms needed to synthesize one glucose molecule through subsequent metabolic steps. Do not imply that the two G3P molecules combine directly.
+44. Explain that plants perform cellular respiration during both daytime and nighttime. Photosynthesis generally requires light.
+45. Explain that suitable artificial light can support photosynthesis. Its effectiveness depends on light intensity, light spectrum, and exposure duration.
 
 FINAL FORMATTING AND ACCURACY CHECK:
 
