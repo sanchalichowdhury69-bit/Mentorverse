@@ -32,12 +32,20 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = RequestSchema.safeParse(body);
 
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Please send a valid message." },
-        { status: 400 }
-      );
-    }
+   if (!parsed.success) {
+  console.error("MENTORVERSE VALIDATION ERROR:", {
+    issues: parsed.error.issues,
+    receivedBody: body,
+  });
+
+  return NextResponse.json(
+    {
+      error: "Please send a valid message.",
+      details: parsed.error.issues,
+    },
+    { status: 400 }
+  );
+}
 
    const modeInstructions: Record<string, string> = {
   "Learn Mode":
