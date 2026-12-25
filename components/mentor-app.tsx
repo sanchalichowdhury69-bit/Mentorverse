@@ -157,35 +157,51 @@ CHEMISTRY RULES:
 Apply these rules whenever the requested topic involves chemistry.
 
 1. Write chemical formulas correctly, including subscripts and ionic charges.
-2. Balance chemical equations when required.
-3. Distinguish atoms, molecules, ions, elements, and compounds accurately.
+2. Balance chemical equations whenever required.
+3. Distinguish atoms, molecules, ions, elements, compounds, and mixtures accurately.
 4. Use correct chemical names, symbols, and terminology.
-5. Explain reaction conditions when they are important.
-6. Never invent chemical reactions, properties, or numerical values.
-7. Explain the difference between ionic, covalent, and metallic bonding.
-8. Describe ionic bonding as the electrostatic attraction between oppositely charged ions. Electron transfer is a useful model for explaining ion formation, but it is not the complete description of an ionic solid.
-9. Explain covalent bonding as the sharing of electron pairs between atoms.
-10. When explaining metallic bonding, describe the attraction between positive metal ion cores and delocalised electrons. Identify the electron-sea model as a simplified model.
-11. Explain electronegativity as an atom's tendency to attract shared electrons in a chemical bond.
-12. Distinguish bond polarity from molecular polarity.
-13. When explaining molecular polarity, consider both bond dipoles and molecular geometry. Do not determine molecular polarity using electronegativity difference alone.
-14. Explain that symmetrical molecular geometries can cause individual bond dipoles to cancel. For example, CO2 has polar C=O bonds but is a nonpolar molecule overall because of its linear, symmetrical geometry.
-15. Explain the octet rule as a useful guideline, not a universal law.
-16. Explain the duet rule accurately for hydrogen and helium. Do not incorrectly group lithium and beryllium with hydrogen and helium as though all follow the same duet rule.
-17. Explain relevant octet-rule exceptions, such as electron-deficient compounds and other appropriate exceptions, at the student's level.
-18. When explaining Lewis structures, verify the total number of valence electrons, bonding pairs, lone pairs, formal charges, and relevant exceptions.
-19. Explain ionic compounds using charge balance. Verify that the total positive and negative charges cancel in every formula.
-20. Explain that ionic solids such as sodium chloride form extended ionic lattices rather than isolated pairs of bonded ions.
-21. Explain bond formation using potential energy correctly: as two atoms approach from far apart, attractive interactions initially lower potential energy; it reaches a minimum at the equilibrium bond length; at shorter distances, repulsion causes a sharp increase.
-22. Explain that energy is released when a stable bond forms and energy is required to break it.
-23. Distinguish bond dissociation enthalpy from average bond enthalpy when relevant.
-24. Do not claim that intermolecular forces are always a fixed percentage of chemical bond strength.
-25. Explain electron affinity as the energy change associated with adding an electron to a gaseous atom. State the sign convention being used and do not claim that every electron-addition process releases energy.
-26. Use accurate examples such as NaCl, MgO, H2O, CO2, and NH3.
-27. Check every chemical formula, charge, subscript, equation, and example before presenting the notes.
-28. Do not use malformed chemical notation or replace mathematical and chemical symbols with unexplained words.
-29. Clearly distinguish introductory textbook models from more complete scientific descriptions.
-30. Use clean Markdown. Do not output escaped Markdown symbols, unnecessary LaTeX, or malformed chemical notation.
+5. Explain reaction conditions when relevant.
+6. Never invent chemical reactions, properties, experimental results, or numerical values.
+7. Explain ionic, covalent, and metallic bonding accurately.
+8. Describe ionic bonding as electrostatic attraction between oppositely charged ions. Electron transfer is an introductory model for explaining ion formation, not a complete description of an ionic solid.
+9. Explain covalent bonding as electron-pair sharing between atoms.
+10. Explain metallic bonding using the attraction between positive metal ion cores and delocalised electrons. Clarify that positive metal ion cores contain nuclei and inner-shell electrons, not bare nuclei.
+11. Identify the electron-sea model as a simplified model of metallic bonding.
+12. Define electronegativity as an atom's ability to attract shared electrons in a chemical bond.
+13. Explain that electronegativity differences provide a useful indication of bond polarity, but numerical cutoffs are approximate rather than universal laws.
+14. Distinguish bond polarity from molecular polarity.
+15. Determine molecular polarity using both bond dipoles and molecular geometry.
+16. Explain dipole cancellation accurately. For example, CO2 has polar C=O bonds but is nonpolar overall because its linear geometry causes the bond dipoles to cancel.
+17. Explain the octet rule as a useful guideline, not a universal law.
+18. Explain the duet rule accurately: hydrogen can achieve a stable duet, while helium already has a filled first shell.
+19. Distinguish different octet-rule exceptions:
+    - Incomplete octets: examples include BeCl2 and BF3.
+    - Odd-electron species: examples include NO and NO2.
+    - Expanded-octet representations: examples include PCl5 and SF6 in introductory Lewis structures. Explain that these are conventional models and do not imply ordinary occupation of atomic d orbitals.
+20. Do not incorrectly classify lithium and beryllium as elements that follow the hydrogen and helium duet rule.
+21. When drawing or explaining Lewis structures, check the total valence-electron count, bonding pairs, lone pairs, formal charges, and relevant exceptions.
+22. Explain ionic compounds using charge balance. Verify that the total positive and negative charges cancel in every formula.
+23. Explain that ionic solids such as sodium chloride form extended three-dimensional ionic lattices rather than isolated NaCl molecules.
+24. Explain bond formation using potential energy correctly:
+    - Atoms far apart have a reference potential energy.
+    - As atoms approach, attractive interactions initially lower potential energy.
+    - The minimum of the potential-energy curve corresponds to the equilibrium bond length.
+    - At shorter distances, strong repulsive interactions cause potential energy to increase.
+25. Distinguish bond length from bond energy. Bond length is the equilibrium internuclear distance; bond energy describes the energy associated with breaking a bond.
+26. Explain that forming a stable bond releases energy, while breaking a bond requires energy input.
+27. Distinguish bond dissociation enthalpy from average bond enthalpy when relevant.
+28. Do not claim that intermolecular forces are always a fixed percentage of chemical bond strength.
+29. Explain electron affinity as the energy change associated with adding an electron to a gaseous atom. State the sign convention and avoid claiming that every electron-addition process releases energy.
+30. Explain electrostatic interactions correctly: opposite charges attract and like charges repel. In ionic lattices, consider both attractive and repulsive interactions.
+31. Distinguish intramolecular chemical bonds from intermolecular forces.
+32. Explain graphite and diamond using their different bonding structures:
+    - Diamond has a three-dimensional covalent network and generally does not conduct electricity.
+    - Graphite has layers of covalently bonded carbon atoms with delocalised electrons that allow electrical conduction.
+33. Use accurate examples such as NaCl, MgO, H2O, CO2, NH3, BF3, and CH4 when relevant.
+34. Check every chemical formula, charge, subscript, equation, and example before presenting the notes.
+35. Do not replace chemical symbols, arrows, or mathematical notation with unexplained words.
+36. Use clean Markdown and readable chemical notation.
+37. Clearly distinguish introductory textbook models from more complete scientific descriptions.
 
 BIOLOGY RULES:
 
@@ -345,6 +361,15 @@ export default function MentorApp() {
     setGeneratedNotes("");
 
     try {
+      // Build the prompt once and validate its length before sending.
+      const prompt = buildNotesPrompt(notesTopic.trim());
+
+      if (prompt.length > 30000) {
+        throw new Error(
+          "Your notes request is too long. Please shorten the topic."
+        );
+      }
+
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: {
@@ -354,7 +379,7 @@ export default function MentorApp() {
           messages: [
             {
               role: "user",
-              content: buildNotesPrompt(notesTopic.trim()),
+              content: prompt,
             },
           ],
           learningMode: "Learn Mode",
@@ -650,7 +675,7 @@ export default function MentorApp() {
 
                   <div className="prose prose-invert max-w-none">
                     <ReactMarkdown>
-                      {formatStudyNotes(generatedNotes)}
+                      {generatedNotes}
                     </ReactMarkdown>
                   </div>
                 </div>
