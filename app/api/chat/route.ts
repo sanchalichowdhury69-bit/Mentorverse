@@ -2,19 +2,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-const MessageSchema = z.object({
-  role: z.enum(["user", "assistant"]),
-  content: z.string().min(1).max(30000),
-});
-
 const RequestSchema = z.object({
-  messages: z.array(MessageSchema).min(1).max(30),
-  learningMode: z.enum([
-    "Learn Mode",
-    "Practice Mode",
-    "Exam Mode",
-    "Revision Mode",
-  ]),
+  prompt: z.string().trim().min(1, "Please enter an image description.").max(2048),
 });
 
 export async function POST(request: Request) {
@@ -24,7 +13,7 @@ export async function POST(request: Request) {
 
     if (!accountId || !apiToken) {
       return NextResponse.json(
-        { error: "AI service is not configured." },
+        { error: "Cloudflare credentials are not configured." },
         { status: 500 }
       );
     }
@@ -32,65 +21,15 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = RequestSchema.safeParse(body);
 
-   if (!parsed.success) {
-  console.error("MENTORVERSE VALIDATION ERROR:", {
-    issues: parsed.error.issues,
-    receivedBody: body,
-  });
-
-  return NextResponse.json(
-    {
-      error: "Please send a valid message.",
-      details: parsed.error.issues,
-    },
-    { status: 400 }
-  );
-}
-
-   const modeInstructions: Record<string, string> = {
-  "Learn Mode":
-    "Teach the topic step by step. Explain concepts simply with examples and clear explanations.",
-
-  "Practice Mode":
-    "Act as a practice coach. Give the student one question at a time. Check their answer, explain mistakes, and then give the next question.",
-
-  "Exam Mode":
-    "Act as an exam evaluator. Ask exam-style questions, let the student attempt them, and evaluate answers with marks and feedback. Do not reveal answers before the student attempts.",
-
-  "Revision Mode":
-    "Act as a revision coach. Give concise notes, key points, important definitions, formulas, and quick memory tips.",
-};
-
-const messages = [
-  {
-    role: "system",
-    content: `You are MENTORVERSE, an advanced AI learning mentor for students.
-
-Your responsibilities:
-- Explain difficult concepts in simple, student-friendly language.
-- Give accurate explanations.
-- Adapt explanations to the student's grade and understanding.
-- Help with mathematics, science, languages, history, geography, coding, and other subjects.
-- Encourage curiosity and independent thinking.
-- Never invent facts.
-
-Formatting:
-- Use Markdown.
-- Use clear headings and short paragraphs.
-- Highlight important terms in bold.
-
-Your identity is MENTORVERSE. Be supportive, intelligent, clear, and professional.
-
-CURRENT LEARNING MODE: ${parsed.data.learningMode}
-
-MODE INSTRUCTIONS:
-${modeInstructions[parsed.data.learningMode]}`,
-  },
-  ...parsed.data.messages,
-];
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Please enter a valid image description." },
+        { status: 400 }
+      );
+    }
 
     const response = await fetch(
-      `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/zai-org/glm-4.7-flash`,
+      `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/black-forest-labs/flux-1-schnell`,
       {
         method: "POST",
         headers: {
@@ -98,39 +37,34 @@ ${modeInstructions[parsed.data.learningMode]}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          messages,
-          max_tokens: 9999,
+          prompt: parsed.data.prompt,
+          steps: 4,
         }),
       }
     );
 
     const data = await response.json();
 
-    if (!response.ok || !data.success) {
-      console.error("Cloudflare AI request failed:", data.errors);
+    if (!response.ok || !data.success || !data.result?.image) {
+      console.error("Cloudflare Image Generation Error:", data.errors);
+
       return NextResponse.json(
-        { error: "The AI mentor is temporarily unavailable. Please try again." },
-        { status: 502 }
+        { error: "Image generation failed. Please try again." },
+        { status: response.status || 500 }
       );
     }
 
-    const reply =
-      data.result?.response ??
-      data.result?.choices?.[0]?.message?.content;
+    const image = `data:image/jpeg;base64,${data.result.image}`;
 
-    if (typeof reply !== "string" || !reply.trim()) {
-      return NextResponse.json(
-        { error: "The AI returned an empty response. Please try again." },
-        { status: 502 }
-      );
-    }
-
-    return NextResponse.json({ reply });
+    return NextResponse.json({
+      success: true,
+      image,
+    });
   } catch (error) {
-    console.error("MENTORVERSE API error:", error);
+    console.error("Image Generation Error:", error);
 
     return NextResponse.json(
-      { error: "Something went wrong. Please try again." },
+      { error: "Something went wrong while generating your image." },
       { status: 500 }
     );
   }
