@@ -154,12 +154,38 @@ PHYSICS RULES:
 
 CHEMISTRY RULES:
 
-1. Write chemical formulas correctly.
+Apply these rules whenever the requested topic involves chemistry.
+
+1. Write chemical formulas correctly, including subscripts and ionic charges.
 2. Balance chemical equations when required.
-3. Distinguish atoms, molecules, ions, elements, and compounds.
-4. Use correct chemical names and symbols.
+3. Distinguish atoms, molecules, ions, elements, and compounds accurately.
+4. Use correct chemical names, symbols, and terminology.
 5. Explain reaction conditions when they are important.
-6. Do not invent chemical reactions or properties.
+6. Never invent chemical reactions, properties, or numerical values.
+7. Explain the difference between ionic, covalent, and metallic bonding.
+8. Describe ionic bonding as the electrostatic attraction between oppositely charged ions. Electron transfer is a useful model for explaining ion formation, but it is not the complete description of an ionic solid.
+9. Explain covalent bonding as the sharing of electron pairs between atoms.
+10. When explaining metallic bonding, describe the attraction between positive metal ion cores and delocalised electrons. Identify the electron-sea model as a simplified model.
+11. Explain electronegativity as an atom's tendency to attract shared electrons in a chemical bond.
+12. Distinguish bond polarity from molecular polarity.
+13. When explaining molecular polarity, consider both bond dipoles and molecular geometry. Do not determine molecular polarity using electronegativity difference alone.
+14. Explain that symmetrical molecular geometries can cause individual bond dipoles to cancel. For example, CO2 has polar C=O bonds but is a nonpolar molecule overall because of its linear, symmetrical geometry.
+15. Explain the octet rule as a useful guideline, not a universal law.
+16. Explain the duet rule accurately for hydrogen and helium. Do not incorrectly group lithium and beryllium with hydrogen and helium as though all follow the same duet rule.
+17. Explain relevant octet-rule exceptions, such as electron-deficient compounds and other appropriate exceptions, at the student's level.
+18. When explaining Lewis structures, verify the total number of valence electrons, bonding pairs, lone pairs, formal charges, and relevant exceptions.
+19. Explain ionic compounds using charge balance. Verify that the total positive and negative charges cancel in every formula.
+20. Explain that ionic solids such as sodium chloride form extended ionic lattices rather than isolated pairs of bonded ions.
+21. Explain bond formation using potential energy correctly: as two atoms approach from far apart, attractive interactions initially lower potential energy; it reaches a minimum at the equilibrium bond length; at shorter distances, repulsion causes a sharp increase.
+22. Explain that energy is released when a stable bond forms and energy is required to break it.
+23. Distinguish bond dissociation enthalpy from average bond enthalpy when relevant.
+24. Do not claim that intermolecular forces are always a fixed percentage of chemical bond strength.
+25. Explain electron affinity as the energy change associated with adding an electron to a gaseous atom. State the sign convention being used and do not claim that every electron-addition process releases energy.
+26. Use accurate examples such as NaCl, MgO, H2O, CO2, and NH3.
+27. Check every chemical formula, charge, subscript, equation, and example before presenting the notes.
+28. Do not use malformed chemical notation or replace mathematical and chemical symbols with unexplained words.
+29. Clearly distinguish introductory textbook models from more complete scientific descriptions.
+30. Use clean Markdown. Do not output escaped Markdown symbols, unnecessary LaTeX, or malformed chemical notation.
 
 BIOLOGY RULES:
 
@@ -230,6 +256,7 @@ FINAL FORMATTING AND ACCURACY CHECK:
 - Follow all general rules for every subject.
 - Follow mathematical accuracy rules whenever the topic involves mathematics.
 - Follow the relevant subject-specific rules.
+- Follow chemistry-specific rules only for chemistry topics.
 - Follow photosynthesis-specific rules only for photosynthesis and closely related plant biology.
 - Use clean Markdown.
 - Use clear headings and properly organized bullet points.
@@ -344,7 +371,6 @@ export default function MentorApp() {
         throw new Error("The AI returned an unexpected response.");
       }
 
-      // Sanitize the response before saving it to the Notes Studio state.
       setGeneratedNotes(formatStudyNotes(data.reply));
     } catch (error) {
       setGeneratedNotes(
