@@ -4,7 +4,7 @@ import { z } from "zod";
 
 const MessageSchema = z.object({
   role: z.enum(["user", "assistant"]),
-  content: z.string().min(1).max(12000),
+  content: z.string().min(1).max(30000),
 });
 
 const RequestSchema = z.object({
